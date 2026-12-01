@@ -1,6 +1,6 @@
 # Hong Kong trip board
 
-A small static site for a four-night trip to Hong Kong, 2 to 6 December 2026. It holds an overview with a countdown, a day-by-day plan, places to eat, drink and see with map links, and practical notes.
+A small static site for a four-night trip to Hong Kong, 2 to 6 December 2026. It holds an overview with a countdown, a day-by-day plan with the ride to each stop, places to eat, drink and see with map links, and practical notes.
 
 Live: https://impravin22.github.io/hk-trip-board/
 
