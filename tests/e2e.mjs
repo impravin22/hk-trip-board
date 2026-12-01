@@ -64,10 +64,11 @@ const TITLE_PAIRS = [
   ['.card__head', '.card__title', '.card__desc', 4],
   ['.pick', '.pick__name', '.pick__count', 6],
   ['.address', '.address__local', '.address__label', 1],
-  ['.todo', '.todo__label', '.todo__note', 7],
-  ['.sched__row', '.sched__what', '.sched__note', 26],
+  ['.todo', '.todo__label', '.todo__note', 8],
+  ['.sched__row', '.sched__what', '.sched__note', 30],
+  ['.sched__row', '.sched__what', '.sched__go', 26],
   ['.place', '.place__name', '.place__fact', 47],
-  ['.qa', 'summary', '.qa__a p', 9],
+  ['.qa', 'summary', '.qa__a p', 12],
   ['.empty', '.empty__title', '.empty__text', 1],
 ];
 /** The controls a thumb has to hit, by the view they sit on. */
@@ -485,10 +486,10 @@ try {
     await page.click('[data-view-link="board"]');
     await viewSettled(page);
     await page.click('#tick-print-par');
-    assert.equal(await textOf(page, '[data-done-count]'), '1 of 8 done');
+    assert.equal(await textOf(page, '[data-done-count]'), '1 of 9 done');
     await page.reload({ waitUntil: 'load' });
     assert.equal(await page.$eval('#tick-print-par', (box) => box.checked), true);
-    assert.equal(await textOf(page, '[data-done-count]'), '1 of 8 done');
+    assert.equal(await textOf(page, '[data-done-count]'), '1 of 9 done');
     await page.click('#tick-print-par');
   });
   await check('a tick that saves raises no storage notice', async () => {
@@ -507,7 +508,7 @@ try {
     try {
       assert.equal(await textOf(tab, '[data-storage-notice]'), '');
       await tab.click('#tick-print-par');
-      assert.equal(await textOf(tab, '[data-done-count]'), '1 of 8 done');
+      assert.equal(await textOf(tab, '[data-done-count]'), '1 of 9 done');
       assert.equal(await textOf(tab, '[data-storage-notice]'), STORAGE_NOTICE);
       await (await tab.$('#todo')).screenshot({ path: join(shotsDir, 'state-ticks-not-saved-1440.png') });
     } finally {
